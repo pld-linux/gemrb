@@ -1,0 +1,26 @@
+From 138e1005ede32819291a2a6625b4662353db2f9a Mon Sep 17 00:00:00 2001
+From: Jan Palus <jpalus@fastmail.com>
+Date: Wed, 30 Dec 2026 00:06:16 +0100
+Subject: [PATCH] Fix casting to ensure types match
+
+Fixes #2762
+---
+ gemrb/core/PathFinder.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/gemrb/core/PathFinder.cpp b/gemrb/core/PathFinder.cpp
+index cb09cb4b8..839500a71 100644
+--- a/gemrb/core/PathFinder.cpp
++++ b/gemrb/core/PathFinder.cpp
+@@ -625,7 +625,7 @@ void PathFinder::ScaleDeltas(float_t& dx, float_t& dy, const float_t factor)
+ 	const float_t q = (STEP_RADIUS / static_cast<float_t>(SEARCHMAP_TILE_WIDTH)) / lengthInTiles;
+ 
+ 	// never overshoot the target the step is aimed at
+-	const float_t scale = std::min(q * factor, 1.0f);
++	const float_t scale = std::min(q * factor, static_cast<float_t>(1.0));
+ 	dx *= scale;
+ 	dy *= scale;
+ }
+-- 
+2.56.1
+

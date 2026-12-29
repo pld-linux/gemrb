@@ -6,13 +6,14 @@ Summary:	Emulator of BioWare's Infinity game engine
 Summary(pl.UTF-8):	Emulator silnika gier Infinity firmy BioWare
 Name:		gemrb
 Version:	0.9.6
-Release:	1
+Release:	2
 License:	GPL v2+
 Group:		Applications/Emulators
 Source0:	https://downloads.sourceforge.net/gemrb/%{name}-%{version}-sources.tar.gz
 # Source0-md5:	898138a7ab2e35c071eac4efc80c77d2
 Patch0:		%{name}-config_file.patch
 Patch1:		flags.patch
+Patch2:		float_t-cast.patch
 URL:		http://gemrb.sourceforge.net/
 BuildRequires:	OpenAL-devel
 %{!?with_gles:BuildRequires:	OpenGL-devel}
@@ -51,6 +52,7 @@ Linux/Unix, MacOS i Windows. Silnik posiada kilka ulepszeń.
 %setup -q
 %patch -P 0 -p1
 %patch -P 1 -p1
+%patch -P 2 -p1
 
 %{__sed} -i -e '1s,.*env python$,%{__python3},' admin/extend2da.py
 
